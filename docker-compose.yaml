@@ -15,18 +15,7 @@ services:
       dockerfile: Dockerfile
     container_name: Rachhann-client
     ports:
-      - "8022:80"
-  mongodb:
-    build:
-      context: .
-      dockerfile: mongodb/Dockerfile
-    container_name: mongodb
-    environment:
-      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
-      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
-    ports:
-      - "27017:27017"
-      
+      - "8022:80"     
   fastapi:
     build:
       context: .
