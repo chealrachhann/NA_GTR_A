@@ -1,9 +1,11 @@
-From python:3.12-slim
+FROM python:3.12-slim
 
-RUN pip3 install fastapi[standard]
+WORKDIR /app
 
-COPY fastapi/ fastapi/
+RUN pip3 install "fastapi[standard]" pymongo
+
+COPY fastapi/ .
 
 EXPOSE 8000
 
-CMD ["fastapi", "run", "fastapi/main.py"]
+CMD ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "8000"]

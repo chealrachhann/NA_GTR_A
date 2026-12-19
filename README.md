@@ -1,2 +1,4 @@
+<<<<<<< HEAD
 # NA_GTR_A
 CHEAL RACHHANN e20221244
+
