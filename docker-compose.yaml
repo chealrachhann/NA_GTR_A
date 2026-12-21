@@ -22,7 +22,7 @@ services:
       dockerfile: fastapi/Dockerfile
     container_name: Rachhann-fastapi
     ports:
-      - "8023:8000"
+      - "8025:8000"
 
   rachhann-mongodb:
     build:

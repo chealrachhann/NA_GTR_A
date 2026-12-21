@@ -68,7 +68,7 @@ if __name__ == "__main__":
          await create_collection("users")
          print(await db.list_collection_names())
 
-    asyncio.run(main())
+    # asyncio.run(main())
 
     # import hashlib
 
