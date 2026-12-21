@@ -21,11 +21,16 @@ async def create_collection(name: str):
         await db.create_collection(name)
 
 
+# create collection
+async def create_collection(name: str):
+    if name not in await db.list_collection_names():
+        await db.create_collection(name)
+
+
 async def create_user(username: str, password: str):
     result = await db["users"].insert_one({"username": username, "password": password})
     print("created")
     return str(result.inserted_id)
-
 
 async def read_user():
     result = []
