@@ -48,12 +48,30 @@ async def delete_user(id):
     await db["users"].delete_one({"_id": ObjectId(id)})
     print("deleted")
 
+# def sign_up(username, password):
+#     try:
+#         db["users"].insert_one({
+#             "username": username, 
+#             "password": hashlib.sha256(password.encode()).hexdigest()
+#         }) 
+#         print("Sign up")
+#     except Exception as e:
+#             print(e)
+
+# def sign_in(username, passowrd):
+#     result = db["users"].find_one({"username": username})
 
 if __name__ == "__main__":
-    import asyncio
+     import asyncio
 
-    async def main():
-        await create_collection("users")
-        print(await db.list_collection_names())
+     async def main():
+         await create_collection("users")
+         print(await db.list_collection_names())
 
     asyncio.run(main())
+
+    # import hashlib
+
+    # password = "admin"
+    # password_hash = hashlib.sha256(password.encode()).hexdigest()
+    # print(password_hash)
