@@ -1,6 +1,5 @@
 from fastapi import FastAPI
 from db import *
-import bcrypt
 
 app = FastAPI()
 
