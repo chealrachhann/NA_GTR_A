@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     container_name: Rachhann-admin
     ports:
-      - "8021:80"
+      - "7041:80"
 
   client:
     build:
@@ -15,14 +15,14 @@ services:
       dockerfile: Dockerfile
     container_name: Rachhann-client
     ports:
-      - "8022:80"     
+      - "7042:80"     
   fastapi:
     build:
       context: .
       dockerfile: fastapi/Dockerfile
     container_name: Rachhann-fastapi
     ports:
-      - "8025:8000"
+      - "7043:8000"
 
   rachhann-mongodb:
     build:
@@ -33,7 +33,7 @@ services:
       - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
       - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
     ports:
-      - "27021:27017"
+      - "27024:27017"
 
   # Enable after you create express/Dockerfile
   # express:
